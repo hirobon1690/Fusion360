@@ -206,7 +206,7 @@ def get_mjcf(root_comp: adsk.fusion.Component, robot_name: str, dir: str) -> Ele
 
     # add body elements to construct a robot
     parent_child_dict = {}
-    joints = root_comp.allJoints
+    joints = utils.get_all_joints_safe(root_comp)
     all_occs = root_comp.allOccurrences
 
     for joint in joints:
@@ -244,5 +244,4 @@ def get_mjcf(root_comp: adsk.fusion.Component, robot_name: str, dir: str) -> Ele
             add_body_element(occ, parent_ele)
     
     return root
-
 

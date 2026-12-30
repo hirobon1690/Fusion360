@@ -3,6 +3,7 @@ from typing import List, Tuple
 import adsk, adsk.fusion, adsk.core
 from .link import Link
 from .joint import Joint
+from . import utils
 
 class Robot():
     """
@@ -54,7 +55,7 @@ class Robot():
     def get_joints(self, ) -> List[Joint]:
         joint_list = []
 
-        for joint in self.rootComp.allJoints:
+        for joint in utils.get_all_joints_safe(self.rootComp):
             joint_list.append(Joint(joint)) # add joint objects into joint_list
         
         return joint_list

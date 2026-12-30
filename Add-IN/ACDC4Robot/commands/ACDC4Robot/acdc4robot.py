@@ -51,7 +51,7 @@ def get_link_joint_list(design: adsk.fusion.Design):
                     # only the occurrence light bulb on that the occurrence will be exported
                     link_list.append(Link(occ)) # add link objects into link_list
 
-    for joint in root.allJoints:
+    for joint in utils.get_all_joints_safe(root):
         joint_list.append(Joint(joint)) # add joint objects into joint_list
 
     return link_list, joint_list
